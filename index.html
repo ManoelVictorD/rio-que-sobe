@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rio que Sobe · rio-que-sobe</title>
+<meta name="description" content="Sensor ESP32 de nível e chuva com limiares por ponto, taxa de subida, escalonamento local e simulador completo sem hardware.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topo">
+<span class="selo-tipo">IoT</span>
+<h1>Rio que Sobe</h1>
+<p>Sensor ESP32 de nível e chuva com limiares por ponto, taxa de subida, escalonamento local e simulador completo sem hardware.</p>
+<p><strong>A dor:</strong> Chuva de 100 a 300 mm prevista no RS entre 21 e 28/12/2026 e rio Quaraí com risco muito alto de inundação, sem aviso local por nível.</p>
+</header>
+<main class="grade">
+<section class="cartao" aria-label="Ferramenta">
+ <h2>Use agora, sem cadastro e sem enviar dado</h2>
+ <label for="f-nivel">Nível atual do rio (m)</label><input id="f-nivel" type="number" value="3.4" step="any">
+<label for="f-cota">Cota de alerta do ponto (m)</label><input id="f-cota" type="number" value="4" step="any">
+<label for="f-anterior">Nível na leitura anterior (m)</label><input id="f-anterior" type="number" value="3.0" step="any">
+<label for="f-chuva">Chuva acumulada (mm)</label><input id="f-chuva" type="number" value="180" step="any">
+ <button class="acao" id="btn-calcular" type="button">Calcular e conferir</button>
+</section>
+<section class="cartao" aria-label="Resultado">
+ <h2>Resultado com fundamento</h2>
+ <div id="resultado" class="resultado" aria-live="polite">
+ <p>Preencha e calcule. O estado inicial já mostra um exemplo conferido.</p></div>
+</section>
+<section class="cartao" aria-label="Método">
+ <h2>Como a regra funciona</h2><p>Chuva de 100 a 300 mm prevista no RS entre 21 e 28/12/2026 e rio Quaraí com risco muito alto de inundação, sem aviso local por nível.</p>
+ <p>Fonte: INMET e análise de mercado de 26/12/2026: chuva de 100 a 300 mm no RS entre 21 e 28/12/2026 e risco muito alto no rio Quaraí.</p>
+ <p>Recorte declarado e validade de revisão até 2027-03-31. O que a fonte
+ não publica aparece como não publicado ou nulo, nunca como zero inventado.
+ Tudo roda no seu navegador; nenhum dado sai daqui.</p>
+</section>
+<section class='cartao'><h2>Escala do ponto</h2><table><tr><th>Fração da cota</th><th>Estado</th></tr><tr><td>70%</td><td>observação</td></tr><tr><td>85%</td><td>atenção</td></tr><tr><td>100%</td><td>alerta</td></tr></table></section>
+</main>
+<footer>
+<p>rio-que-sobe · código aberto MIT · feito no Brasil, em português do Brasil.
+Cybersecurity e IA Aplicada com fonte, data e recorte declarado.</p>
+<p><a href="https://github.com/ManoelVictorD/rio-que-sobe">Código e documentação no GitHub</a></p>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
