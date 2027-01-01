@@ -1,4 +1,5 @@
 """QA visual: capturas em 3 larguras, console limpo e acessibilidade básica."""
+import os
 import pathlib
 import sys
 
@@ -13,7 +14,10 @@ def main() -> int:
     SAIDA.mkdir(parents=True, exist_ok=True)
     erros = []
     with sync_playwright() as pw:
-        navegador = pw.chromium.launch()
+        executavel = os.environ.get("CHROMIUM_EXECUTABLE")
+        navegador = pw.chromium.launch(
+            executable_path=executavel or None,
+            args=["--no-sandbox", "--allow-file-access-from-files"])
         for nome, largura, altura in LARGURAS:
             pagina = navegador.new_page(viewport={"width": largura, "height": altura})
             pagina.on("console", lambda m: erros.append(m.text)

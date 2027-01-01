@@ -15,7 +15,7 @@ def main() -> int:
     problemas = []
     for caminho in RAIZ.rglob("*"):
         if caminho.is_file() and caminho.suffix in (".md", ".html", ".py", ".js"):
-            if "reports" in caminho.parts:
+            if any(parte in caminho.parts for parte in ("reports", "node_modules", ".git")):
                 continue
             texto = caminho.read_text(encoding="utf-8", errors="ignore")
             if "\u2014" in texto:

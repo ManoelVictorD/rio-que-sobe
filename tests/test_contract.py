@@ -12,6 +12,8 @@ class TestContrato(unittest.TestCase):
 
     def test_sem_inner_html_nem_travessao(self):
         for caminho in RAIZ.rglob("*"):
+            if "node_modules" in caminho.parts or ".git" in caminho.parts:
+                continue
             if caminho.is_file() and caminho.suffix in (".js", ".html", ".md"):
                 texto = caminho.read_text(encoding="utf-8")
                 if caminho.suffix == ".js":

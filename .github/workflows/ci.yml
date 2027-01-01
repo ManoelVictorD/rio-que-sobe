@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: "24"
       - name: Instalar ferramentas de qualidade
-        run: pip install coverage ruff mypy
+        run: pip install coverage==7.18.0 ruff==0.17.7 mypy==2.5.0
       - name: Lint de design e conteúdo
         run: node scripts/design-lint.mjs
       - name: Lint Python
@@ -39,6 +39,8 @@ jobs:
         run: python scripts/perf_budget.py
       - name: Frescor e contrato
         run: python scripts/quality.py
+      - name: Links integros da vitrine (A174)
+        run: python scripts/check-links.py --self-test && python scripts/falha-rede-check.py && python scripts/check-links.py
   visual:
     name: visual
     runs-on: ubuntu-latest
@@ -52,6 +54,12 @@ jobs:
         run: pip install playwright==1.66.0 && python -m playwright install --with-deps chromium
       - name: QA visual, acessibilidade e console
         run: python scripts/qa_visual.py
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: "24.24.0"}
+      - name: Instalar axe-core da ferramenta de teste
+        run: npm ci --prefix tools-axe --ignore-scripts
+      - name: Axe e regressao visual com baseline versionada
+        run: python scripts/visual_regression.py
       - name: Guardar capturas
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -135,3 +143,30 @@ jobs:
           python-version: "3.12"
       - name: Drill de rollback com RTO medido
         run: python scripts/drill_rollback.py
+
+  socket:
+    name: socket
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with: {python-version: "3.12"}
+      - name: Socket Firewall gratuito sobre as dependencias de teste
+        uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+        with: {mode: firewall-free}
+      - run: sfw pip install -r requirements-dev.txt
+  lockfile:
+    name: lockfile
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - name: Instalar gh actions-lock
+        run: gh extension install github/gh-actions-lock --pin v0.5.1
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+      - name: Verificar actions.lock
+        run: gh actions-lock --verify
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}

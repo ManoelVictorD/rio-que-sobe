@@ -7,3 +7,9 @@ _site/
 node_modules/
 .mypy_cache/
 .ruff_cache/
+tools-axe/node_modules/
+tests/visual-baselines/atual-*.png
+sbom.cdx.json
+report_*.html
+report_*.json
+report_*.md

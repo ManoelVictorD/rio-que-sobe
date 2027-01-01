@@ -1,16 +1,20 @@
 name: Canary trava
 on:
-  push:
-    branches: [main]
-  pull_request:
-permissions:
-  contents: read
+  push: {branches: [main]}
+  pull_request: {}
+permissions: {contents: read}
 jobs:
   canario:
     name: canary-trava
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Canário presente e idêntico, sem acessar a URL
-        run: python scripts/canary_check.py
+        with: {persist-credentials: false}
+      - name: Canario https presente nos dois arquivos, sem acessar a URL
+        run: |
+          padrao='https://([a-z0-9-]+\.)?canarytokens\.[a-z]+/'
+          for arquivo in README.md THREAT-MODEL.md; do
+            grep -Eq "$padrao" "$arquivo" || { echo "canario https ausente em $arquivo"; exit 1; }
+          done
+          python3 scripts/canary_check.py

@@ -1,4 +1,5 @@
 """Console silencioso ao abrir a vitrine e interagir com o controle principal."""
+import os
 import pathlib
 import sys
 
@@ -10,7 +11,10 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 def main() -> int:
     mensagens = []
     with sync_playwright() as pw:
-        navegador = pw.chromium.launch()
+        executavel = os.environ.get("CHROMIUM_EXECUTABLE")
+        navegador = pw.chromium.launch(
+            executable_path=executavel or None,
+            args=["--no-sandbox", "--allow-file-access-from-files"])
         pagina = navegador.new_page()
         pagina.on("console", lambda m: mensagens.append((m.type, m.text)))
         pagina.on("pageerror", lambda e: mensagens.append(("pageerror", str(e))))

@@ -1,0 +1,18 @@
+# ZAP baseline da vitrine do sensor publicada (A43).
+# IGNORE somente cabecalho impossivel no GitHub Pages ou falso positivo
+# documentado; alerta HIGH continua reprovando com fail_action true.
+10020	IGNORE	(Anti-clickjacking: Pages sem header; CSP via meta compensa em parte)
+10021	IGNORE	(X-Content-Type-Options: Pages sem header configuravel)
+10035	IGNORE	(HSTS: Pages serve HTTPS; header nao configuravel)
+10038	IGNORE	(CSP header: CSP restrita via meta no index.html da vitrine)
+10063	IGNORE	(Permissions-Policy: Pages sem header configuravel)
+10098	IGNORE	(Cross-domain: asset publico estatico, sem credencial nem sessao)
+90004	IGNORE	(COEP: Pages sem header configuravel)
+90005	IGNORE	(COOP: Pages sem header configuravel)
+10015	IGNORE	(Cache-control: Pages sem header; conteudo publico da vitrine)
+10049	IGNORE	(Cacheable content: Pages sem header; conteudo publico)
+10050	IGNORE	(Retrieved from cache: Pages e CDN publicos)
+10055	IGNORE	(CSP sem fallback: frame-ancestors nao vale em meta)
+10096	IGNORE	(Timestamp Disclosure: timestamp publico de asset estatico)
+10109	IGNORE	(Modern Web Application: informativo, vitrine estatica sem sessao)
+10027	IGNORE	(Comentario suspeito: falso positivo em portugues; codigo publico)

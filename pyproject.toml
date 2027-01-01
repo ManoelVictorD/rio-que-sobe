@@ -11,7 +11,7 @@ branch = true
 omit = ["src/desktop.py", "src/api.py", "src/cli.py", "src/analise.py"]
 
 [tool.coverage.report]
-fail_under = 80
+fail_under = 95
 show_missing = true
 
 [tool.ruff]

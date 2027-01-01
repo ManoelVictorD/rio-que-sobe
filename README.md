@@ -24,10 +24,13 @@ mesma regra da interface, e roda com `python -m unittest discover -s tests`.
 
 ## Verificação
 
-Testes unitários e de contrato, cobertura com limiar, mutação dirigida, fuzz
-determinístico, lint, tipos, orçamento de performance, QA visual em três
-larguras com console silencioso, CodeQL, Semgrep, Gitleaks, TruffleHog, SBOM
-e Scorecard no CI. Matriz de camadas e N/A justificados em `docs/TESTES.md`.
+14 testes com cobertura de 100 por cento sobre o núcleo e piso de 95,
+watchdog de 15 segundos provado em simulação de travamento, mutação
+dirigida, fuzz de 3000 entradas, ruff, mypy, axe e regressão visual nos
+três tamanhos, links íntegros, CodeQL, Semgrep, Gitleaks, TruffleHog,
+SBOM, ZAP semanal e Scorecard no CI. Matriz em `docs/MATRIZ-TESTES.md`,
+operação do ponto em `docs/RUNBOOK.md` e auditoria em
+`docs/AUDITORIA-ESPECIALIZADA.md`.
 
 ## Segurança
 
@@ -35,4 +38,4 @@ Modelo de ameaças em `THREAT-MODEL.md`, relato privado de vulnerabilidade
 habilitado e dependências vigiadas pelo Dependabot. Cybersecurity aqui é
 prática verificável, não selo decorativo.
 
-<!-- tripwire de detecção: http://canarytokens.com/tags/static/y80ykoqc12dow68bxdytdjvto/index.html -->
+<!-- tripwire de detecção: https://canarytokens.com/tags/static/y80ykoqc12dow68bxdytdjvto/index.html -->

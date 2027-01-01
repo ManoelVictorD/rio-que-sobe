@@ -1,0 +1,32 @@
+name: Monitoramento (uptime)
+on:
+  schedule: [{cron: "22 * * * *"}]
+  workflow_dispatch: {}
+concurrency: {group: "uptime-${{ github.ref }}", cancel-in-progress: true}
+permissions: {contents: read, issues: write}
+jobs:
+  uptime:
+    name: uptime
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Vitrine do sensor responde e mostra o simulador
+        run: |
+          html=$(curl -s --max-time 15 https://manoelvictord.github.io/rio-que-sobe/)
+          echo "$html" | grep -q "Rio que Sobe" || { echo "titulo da vitrine ausente"; exit 1; }
+          echo "$html" | grep -q "Content-Security-Policy" || { echo "CSP via meta ausente"; exit 1; }
+          echo "$html" | grep -q "btn-calcular" || { echo "simulador nao referenciado"; exit 1; }
+      - name: security.txt publicado responde com contato
+        run: |
+          corpo=$(curl -s --max-time 15 https://manoelvictord.github.io/rio-que-sobe/.well-known/security.txt)
+          echo "$corpo" | grep -q "^Contact:" || { echo "security.txt sem Contact"; exit 1; }
+          echo "$corpo" | grep -q "^Expires:" || { echo "security.txt sem Expires"; exit 1; }
+      - name: Abrir issue de alerta se cair
+        if: failure()
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          titulo="Monitoramento: Rio que Sobe fora do ar"
+          abertas=$(gh issue list --repo "$GITHUB_REPOSITORY" --search "$titulo in:title state:open" --json number --jq length)
+          if [ "$abertas" = "0" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$titulo" --body "O uptime da vitrine do sensor falhou em $(date -u +%Y-%m-%dT%H:%M:%SZ). Conferir o Pages, o workflow Deploy Pages e o security.txt publicado. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
